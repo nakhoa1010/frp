@@ -1,0 +1,15 @@
+# Example configuration to expose Windows Remote Desktop (RDP) through frpc.
+# Update the server address, authentication, and remote port to match your environment.
+serverAddr = "your.frps.server"
+serverPort = 7000
+
+auth.method = "token"
+auth.token = "replace-with-your-token"
+
+[[proxies]]
+name = "remote-desktop"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 3389
+# Choose any available port on frps; connecting to this port will reach your RDP service.
+remotePort = 6000
